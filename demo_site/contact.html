@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Demo Site</title>
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <header><strong>Demo Site</strong><nav><a href="index.html">Home</a> <a href="about.html">About</a> <a href="contact.html">Contact</a></nav></header>
+  <main>
+    <h1>Contact</h1>
+    <form id="contact">
+      <label>Name <input id="name" required></label>
+      <label>Email <input id="email" type="email" required></label>
+      <label>Message <textarea id="message" required></textarea></label>
+      <button type="submit">Send</button>
+    </form>
+    <p id="status" role="status"></p>
+  </main>
+  <footer><p>Local demo site used to verify the testing framework.</p></footer>
+  <script>
+    document.getElementById("contact").addEventListener("submit", (event) => {
+      event.preventDefault();
+      document.getElementById("status").textContent =
+        "Thank you, " + document.getElementById("name").value + ".";
+    });
+  </script>
+</body>
+</html>
