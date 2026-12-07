@@ -1,0 +1,281 @@
+{
+  "generated": "2026-12-08T02:21:59",
+  "target": "bundled demo site (local)",
+  "summary": {
+    "total": 38,
+    "passed": 38,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "xfailed": 0,
+    "xpassed": 0
+  },
+  "results": [
+    {
+      "name": "tests/test_element_validation.py::test_required_elements_are_visible[/]",
+      "outcome": "passed",
+      "duration": 1.2188411997631192,
+      "message": "",
+      "screenshot": ""
+    },
+    {
+      "name": "tests/test_element_validation.py::test_required_elements_are_visible[/about.html]",
+      "outcome": "passed",
+      "duration": 0.2819464998319745,
+      "message": "",
+      "screenshot": ""
+    },
+    {
+      "name": "tests/test_element_validation.py::test_required_elements_are_visible[/contact.html]",
+      "outcome": "passed",
+      "duration": 0.33045560028404,
+      "message": "",
+      "screenshot": ""
+    },
+    {
+      "name": "tests/test_element_validation.py::test_images_load_and_have_alt_text[/]",
+      "outcome": "passed",
+      "duration": 0.2176986001431942,
+      "message": "",
+      "screenshot": ""
+    },
+    {
+      "name": "tests/test_element_validation.py::test_images_load_and_have_alt_text[/about.html]",
+      "outcome": "passed",
+      "duration": 0.16659359983168542,
+      "message": "",
+      "screenshot": ""
+    },
+    {
+      "name": "tests/test_element_validation.py::test_images_load_and_have_alt_text[/contact.html]",
+      "outcome": "passed",
+      "duration": 0.17726910021156073,
+      "message": "",
+      "screenshot": ""
+    },
+    {
+      "name": "tests/test_element_validation.py::test_form_controls_are_visible_and_enabled",
+      "outcome": "passed",
+      "duration": 0.2018126999028027,
+      "message": "",
+      "screenshot": ""
+    },
+    {
+      "name": "tests/test_element_validation.py::test_demo_form_submission_shows_confirmation",
+      "outcome": "passed",
+      "duration": 0.34965429990552366,
+      "message": "",
+      "screenshot": ""
+    },
+    {
+      "name": "tests/test_framework.py::test_build_url[https://a.test-/-https://a.test]",
+      "outcome": "passed",
+      "duration": 0.0013952001463621855,
+      "message": "",
+      "screenshot": ""
+    },
+    {
+      "name": "tests/test_framework.py::test_build_url[https://a.test/app-/x.html-https://a.test/app/x.html]",
+      "outcome": "passed",
+      "duration": 0.00262410007417202,
+      "message": "",
+      "screenshot": ""
+    },
+    {
+      "name": "tests/test_framework.py::test_build_url[https://a.test-https://b.test/y-https://b.test/y]",
+      "outcome": "passed",
+      "duration": 0.0025129003915935755,
+      "message": "",
+      "screenshot": ""
+    },
+    {
+      "name": "tests/test_framework.py::test_title_problems",
+      "outcome": "passed",
+      "duration": 0.0010647999588400126,
+      "message": "",
+      "screenshot": ""
+    },
+    {
+      "name": "tests/test_framework.py::test_invalid_settings_are_rejected[BASE_URL-example.com]",
+      "outcome": "passed",
+      "duration": 0.001365899806842208,
+      "message": "",
+      "screenshot": ""
+    },
+    {
+      "name": "tests/test_framework.py::test_invalid_settings_are_rejected[BROWSER_NAME-opera]",
+      "outcome": "passed",
+      "duration": 0.001239800127223134,
+      "message": "",
+      "screenshot": ""
+    },
+    {
+      "name": "tests/test_framework.py::test_invalid_settings_are_rejected[TIMEOUT_MS--1]",
+      "outcome": "passed",
+      "duration": 0.0022487002424895763,
+      "message": "",
+      "screenshot": ""
+    },
+    {
+      "name": "tests/test_framework.py::test_invalid_settings_are_rejected[HEADLESS-maybe]",
+      "outcome": "passed",
+      "duration": 0.0014229000080376863,
+      "message": "",
+      "screenshot": ""
+    },
+    {
+      "name": "tests/test_framework.py::test_report_escapes_content_and_counts_results",
+      "outcome": "passed",
+      "duration": 0.11685370025224984,
+      "message": "",
+      "screenshot": ""
+    },
+    {
+      "name": "tests/test_framework.py::test_safe_filename",
+      "outcome": "passed",
+      "duration": 0.0005908999592065811,
+      "message": "",
+      "screenshot": ""
+    },
+    {
+      "name": "tests/test_framework.py::test_checks_detect_defects",
+      "outcome": "passed",
+      "duration": 0.2851424003019929,
+      "message": "",
+      "screenshot": ""
+    },
+    {
+      "name": "tests/test_links.py::test_no_broken_links[/]",
+      "outcome": "passed",
+      "duration": 0.16841480019502342,
+      "message": "",
+      "screenshot": ""
+    },
+    {
+      "name": "tests/test_links.py::test_no_broken_links[/about.html]",
+      "outcome": "passed",
+      "duration": 0.1576912000309676,
+      "message": "",
+      "screenshot": ""
+    },
+    {
+      "name": "tests/test_links.py::test_no_broken_links[/contact.html]",
+      "outcome": "passed",
+      "duration": 0.1781677003018558,
+      "message": "",
+      "screenshot": ""
+    },
+    {
+      "name": "tests/test_links.py::test_no_missing_anchor_targets[/]",
+      "outcome": "passed",
+      "duration": 0.17673039995133877,
+      "message": "",
+      "screenshot": ""
+    },
+    {
+      "name": "tests/test_links.py::test_no_missing_anchor_targets[/about.html]",
+      "outcome": "passed",
+      "duration": 0.17284619994461536,
+      "message": "",
+      "screenshot": ""
+    },
+    {
+      "name": "tests/test_links.py::test_no_missing_anchor_targets[/contact.html]",
+      "outcome": "passed",
+      "duration": 0.1602939001750201,
+      "message": "",
+      "screenshot": ""
+    },
+    {
+      "name": "tests/test_page_load.py::test_page_returns_success_status[/]",
+      "outcome": "passed",
+      "duration": 0.14336790004745126,
+      "message": "",
+      "screenshot": ""
+    },
+    {
+      "name": "tests/test_page_load.py::test_page_returns_success_status[/about.html]",
+      "outcome": "passed",
+      "duration": 0.12136709992773831,
+      "message": "",
+      "screenshot": ""
+    },
+    {
+      "name": "tests/test_page_load.py::test_page_returns_success_status[/contact.html]",
+      "outcome": "passed",
+      "duration": 0.10917770024389029,
+      "message": "",
+      "screenshot": ""
+    },
+    {
+      "name": "tests/test_page_load.py::test_page_loads_within_time_limit[/]",
+      "outcome": "passed",
+      "duration": 0.12167269992642105,
+      "message": "",
+      "screenshot": ""
+    },
+    {
+      "name": "tests/test_page_load.py::test_page_loads_within_time_limit[/about.html]",
+      "outcome": "passed",
+      "duration": 0.11436999985016882,
+      "message": "",
+      "screenshot": ""
+    },
+    {
+      "name": "tests/test_page_load.py::test_page_loads_within_time_limit[/contact.html]",
+      "outcome": "passed",
+      "duration": 0.11544180009514093,
+      "message": "",
+      "screenshot": ""
+    },
+    {
+      "name": "tests/test_page_load.py::test_page_has_no_uncaught_script_errors[/]",
+      "outcome": "passed",
+      "duration": 0.38652820023708045,
+      "message": "",
+      "screenshot": ""
+    },
+    {
+      "name": "tests/test_page_load.py::test_page_has_no_uncaught_script_errors[/about.html]",
+      "outcome": "passed",
+      "duration": 0.3909012002404779,
+      "message": "",
+      "screenshot": ""
+    },
+    {
+      "name": "tests/test_page_load.py::test_page_has_no_uncaught_script_errors[/contact.html]",
+      "outcome": "passed",
+      "duration": 0.366692999843508,
+      "message": "",
+      "screenshot": ""
+    },
+    {
+      "name": "tests/test_page_title.py::test_page_has_expected_title[/]",
+      "outcome": "passed",
+      "duration": 0.18180530006065965,
+      "message": "",
+      "screenshot": ""
+    },
+    {
+      "name": "tests/test_page_title.py::test_page_has_expected_title[/about.html]",
+      "outcome": "passed",
+      "duration": 0.13498190022073686,
+      "message": "",
+      "screenshot": ""
+    },
+    {
+      "name": "tests/test_page_title.py::test_page_has_expected_title[/contact.html]",
+      "outcome": "passed",
+      "duration": 0.12712399987503886,
+      "message": "",
+      "screenshot": ""
+    },
+    {
+      "name": "tests/test_page_title.py::test_page_titles_are_unique",
+      "outcome": "passed",
+      "duration": 0.7535381000488997,
+      "message": "",
+      "screenshot": ""
+    }
+  ]
+}

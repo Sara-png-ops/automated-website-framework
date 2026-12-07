@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website Test Report</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:2rem;color:#1c2430}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #d5dae1;padding:.5rem;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{background:#f1f3f6} pre{white-space:pre-wrap}
+.passed{color:#146c2e} .failed,.error{color:#b3261e} .skipped,.xfailed,.xpassed{color:#8a5a00}
+</style></head><body>
+<h1>Website Test Report</h1>
+<p>Target: bundled demo site (local)<br>Generated: 2026-12-08 02:21:42</p>
+<p>total: <b>38</b> &middot; passed: <b>38</b> &middot; failed: <b>0</b> &middot; error: <b>0</b> &middot; skipped: <b>0</b> &middot; xfailed: <b>0</b> &middot; xpassed: <b>0</b></p>
+<table><thead><tr><th>Test</th><th>Outcome</th><th>Duration</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td>tests/test_element_validation.py::test_required_elements_are_visible[/]</td><td class="passed">PASSED</td><td>1.95s</td><td></td></tr>
+<tr><td>tests/test_element_validation.py::test_required_elements_are_visible[/about.html]</td><td class="passed">PASSED</td><td>0.21s</td><td></td></tr>
+<tr><td>tests/test_element_validation.py::test_required_elements_are_visible[/contact.html]</td><td class="passed">PASSED</td><td>0.23s</td><td></td></tr>
+<tr><td>tests/test_element_validation.py::test_images_load_and_have_alt_text[/]</td><td class="passed">PASSED</td><td>0.21s</td><td></td></tr>
+<tr><td>tests/test_element_validation.py::test_images_load_and_have_alt_text[/about.html]</td><td class="passed">PASSED</td><td>0.18s</td><td></td></tr>
+<tr><td>tests/test_element_validation.py::test_images_load_and_have_alt_text[/contact.html]</td><td class="passed">PASSED</td><td>0.17s</td><td></td></tr>
+<tr><td>tests/test_element_validation.py::test_form_controls_are_visible_and_enabled</td><td class="passed">PASSED</td><td>0.22s</td><td></td></tr>
+<tr><td>tests/test_element_validation.py::test_demo_form_submission_shows_confirmation</td><td class="passed">PASSED</td><td>0.29s</td><td></td></tr>
+<tr><td>tests/test_framework.py::test_build_url[https://a.test-/-https://a.test]</td><td class="passed">PASSED</td><td>0.00s</td><td></td></tr>
+<tr><td>tests/test_framework.py::test_build_url[https://a.test/app-/x.html-https://a.test/app/x.html]</td><td class="passed">PASSED</td><td>0.00s</td><td></td></tr>
+<tr><td>tests/test_framework.py::test_build_url[https://a.test-https://b.test/y-https://b.test/y]</td><td class="passed">PASSED</td><td>0.00s</td><td></td></tr>
+<tr><td>tests/test_framework.py::test_title_problems</td><td class="passed">PASSED</td><td>0.00s</td><td></td></tr>
+<tr><td>tests/test_framework.py::test_invalid_settings_are_rejected[BASE_URL-example.com]</td><td class="passed">PASSED</td><td>0.00s</td><td></td></tr>
+<tr><td>tests/test_framework.py::test_invalid_settings_are_rejected[BROWSER_NAME-opera]</td><td class="passed">PASSED</td><td>0.00s</td><td></td></tr>
+<tr><td>tests/test_framework.py::test_invalid_settings_are_rejected[TIMEOUT_MS--1]</td><td class="passed">PASSED</td><td>0.00s</td><td></td></tr>
+<tr><td>tests/test_framework.py::test_invalid_settings_are_rejected[HEADLESS-maybe]</td><td class="passed">PASSED</td><td>0.00s</td><td></td></tr>
+<tr><td>tests/test_framework.py::test_report_escapes_content_and_counts_results</td><td class="passed">PASSED</td><td>0.19s</td><td></td></tr>
+<tr><td>tests/test_framework.py::test_safe_filename</td><td class="passed">PASSED</td><td>0.00s</td><td></td></tr>
+<tr><td>tests/test_framework.py::test_checks_detect_defects</td><td class="passed">PASSED</td><td>0.35s</td><td></td></tr>
+<tr><td>tests/test_links.py::test_no_broken_links[/]</td><td class="passed">PASSED</td><td>0.22s</td><td></td></tr>
+<tr><td>tests/test_links.py::test_no_broken_links[/about.html]</td><td class="passed">PASSED</td><td>0.31s</td><td></td></tr>
+<tr><td>tests/test_links.py::test_no_broken_links[/contact.html]</td><td class="passed">PASSED</td><td>0.20s</td><td></td></tr>
+<tr><td>tests/test_links.py::test_no_missing_anchor_targets[/]</td><td class="passed">PASSED</td><td>0.20s</td><td></td></tr>
+<tr><td>tests/test_links.py::test_no_missing_anchor_targets[/about.html]</td><td class="passed">PASSED</td><td>0.14s</td><td></td></tr>
+<tr><td>tests/test_links.py::test_no_missing_anchor_targets[/contact.html]</td><td class="passed">PASSED</td><td>0.20s</td><td></td></tr>
+<tr><td>tests/test_page_load.py::test_page_returns_success_status[/]</td><td class="passed">PASSED</td><td>0.16s</td><td></td></tr>
+<tr><td>tests/test_page_load.py::test_page_returns_success_status[/about.html]</td><td class="passed">PASSED</td><td>0.12s</td><td></td></tr>
+<tr><td>tests/test_page_load.py::test_page_returns_success_status[/contact.html]</td><td class="passed">PASSED</td><td>0.14s</td><td></td></tr>
+<tr><td>tests/test_page_load.py::test_page_loads_within_time_limit[/]</td><td class="passed">PASSED</td><td>0.15s</td><td></td></tr>
+<tr><td>tests/test_page_load.py::test_page_loads_within_time_limit[/about.html]</td><td class="passed">PASSED</td><td>0.12s</td><td></td></tr>
+<tr><td>tests/test_page_load.py::test_page_loads_within_time_limit[/contact.html]</td><td class="passed">PASSED</td><td>0.12s</td><td></td></tr>
+<tr><td>tests/test_page_load.py::test_page_has_no_uncaught_script_errors[/]</td><td class="passed">PASSED</td><td>0.41s</td><td></td></tr>
+<tr><td>tests/test_page_load.py::test_page_has_no_uncaught_script_errors[/about.html]</td><td class="passed">PASSED</td><td>0.47s</td><td></td></tr>
+<tr><td>tests/test_page_load.py::test_page_has_no_uncaught_script_errors[/contact.html]</td><td class="passed">PASSED</td><td>0.39s</td><td></td></tr>
+<tr><td>tests/test_page_title.py::test_page_has_expected_title[/]</td><td class="passed">PASSED</td><td>0.16s</td><td></td></tr>
+<tr><td>tests/test_page_title.py::test_page_has_expected_title[/about.html]</td><td class="passed">PASSED</td><td>0.16s</td><td></td></tr>
+<tr><td>tests/test_page_title.py::test_page_has_expected_title[/contact.html]</td><td class="passed">PASSED</td><td>0.29s</td><td></td></tr>
+<tr><td>tests/test_page_title.py::test_page_titles_are_unique</td><td class="passed">PASSED</td><td>0.99s</td><td></td></tr>
+</tbody></table>
+</body></html>
