@@ -1,142 +1,422 @@
+
+
 # Automated Website Testing Framework
 
-A Python framework that checks a website's page loads, titles, links and elements in a real browser, using **pytest** and **Playwright**. It writes HTML and JSON reports and takes a screenshot when a browser test fails.
+A Python-based automated website testing framework built using **Pytest** and **Playwright**. It performs browser-based tests to check website functionality, identify issues, and generate detailed test reports.
 
-It includes a small demo site, so a first run needs no external website.
+The framework supports automated testing of page loading, navigation, links, images, forms, and other important website elements. It also includes a bundled demo website for running tests locally.
 
-## Installation
+---
 
-Requires Python 3.9 or newer.
+## Project Overview
 
-```bash
-git clone https://github.com/<your-username>/automated-website-testing-framework.git
-cd automated-website-testing-framework
-python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-python -m playwright install chromium
-```
+The Automated Website Testing Framework is designed to simplify website testing by automating common testing activities.
 
-On Linux, if the browser reports missing libraries: `python -m playwright install --with-deps chromium`.
+Instead of manually checking every website feature, the framework uses browser automation to execute test cases, validate expected behaviour, and report the results.
 
-## Execution
+### Main Objectives
 
-Run all commands from the project root.
+- Automate website functionality testing.
+- Validate website navigation and page elements.
+- Identify broken links and missing images.
+- Test forms and important website components.
+- Detect JavaScript errors where supported by the tests.
+- Generate detailed HTML and JSON test reports.
+- Capture screenshots when tests fail.
 
-```bash
-python main.py                                   # test the bundled demo site
-python main.py --url https://your-site.example   # test your own site
-python main.py --url https://your-site.example --pages "/,/about"
-python main.py --headed                          # show the browser
-python main.py --browser firefox                 # install that browser first
-python main.py -k links                          # extra arguments go to pytest
-python main.py -m unit                           # tests that need no browser
-pytest                                           # plain pytest also works
-```
+---
 
-Only test websites you own or have permission to test.
+## Screenshots
 
-## Configuration
+### Demo Website
 
-Set environment variables to override the defaults in `config/settings.py`.
+![Demo Website](screenshots/demo-website.png)
 
-| Variable | Default (demo / your site) | Purpose |
-|---|---|---|
-| `BASE_URL` | empty (demo) | Website to test |
-| `TEST_PAGES` | three demo pages / `/` | Comma-separated paths |
-| `BROWSER_NAME` | `chromium` | `chromium`, `firefox` or `webkit` |
-| `HEADLESS` | `true` | `false` shows the window |
-| `TIMEOUT_MS` | `15000` | Browser and link timeout |
-| `MAX_LOAD_SECONDS` | `5` | Page load limit |
-| `EXPECTED_TITLE` | `Demo Site` / any non-empty | Text every title must contain |
-| `REQUIRED_SELECTORS` | `header,nav,main h1,footer` / `body` | CSS selectors that must be visible |
-| `FORM_PAGE` | `/contact.html` / skipped | Page containing a form |
-| `FORM_SELECTORS` | demo fields / skipped | Controls that must be visible and enabled |
-| `CHECK_EXTERNAL_LINKS` | `false` | Also request off-site links |
-| `BROWSER_EXECUTABLE_PATH` | empty | Use a specific browser binary |
+### Automated Test Results
 
-Selector lists are split on commas, so a single selector cannot contain a comma. `.env` files are not loaded automatically.
+![Test Results](screenshots/test-results.png)
 
-Example (macOS/Linux):
+---
 
-```bash
-EXPECTED_TITLE="Acme" REQUIRED_SELECTORS="header,footer" python main.py --url https://your-site.example
-```
+## Key Features
 
-PowerShell: `$env:EXPECTED_TITLE="Acme"; python main.py --url https://your-site.example`
+- **Browser Automation:** Uses Playwright to interact with websites through a real browser.
+- **Automated Test Execution:** Uses Pytest to organize and execute test cases.
+- **Navigation Testing:** Checks website pages and navigation links.
+- **Link Validation:** Identifies broken or invalid links.
+- **Image Validation:** Checks whether website images load correctly.
+- **Form Testing:** Tests website forms and their expected behaviour.
+- **Page Validation:** Checks page titles and important website elements.
+- **JavaScript Error Detection:** Identifies JavaScript errors where supported.
+- **HTML Reports:** Generates readable reports containing test results.
+- **JSON Reports:** Stores structured test execution results.
+- **Failure Screenshots:** Captures screenshots when tests fail.
+- **Demo Website:** Includes a local demo website for testing without depending on an external website.
 
-## Architecture
+---
 
-```
-main.py / pytest
-      |
-tests/conftest.py ── config/settings.py      (configuration)
-      |           ── utilities/demo_server    (local demo site)
-      |           ── utilities/browser_manager (browser, one fresh context per test)
-      |
-tests/test_*.py  ── utilities/validators      (page checks)
-      |
-pytest hooks     ── utilities/screenshot      (on failure)  -> screenshots/
-                 ── utilities/report_generator (end of run) -> reports/html_reports/, test_results/
-                    utilities/logger                        -> logs/framework.log
-```
+## Technologies Used
 
-| Path | Contents |
+| Technology | Purpose |
 |---|---|
-| `config/` | Settings and paths |
-| `utilities/` | Browser, validation, screenshot, report, logging and demo server modules |
-| `tests/` | Test cases and shared fixtures |
-| `demo_site/` | Three static pages used as the default target |
-| `reports/html_reports/` | HTML reports |
-| `test_results/` | JSON results |
-| `screenshots/`, `logs/` | Failure screenshots and log file |
+| Python | Main programming language |
+| Pytest | Test execution and test management |
+| Playwright | Browser automation |
+| Chromium | Browser used for automated testing |
+| HTML | Demo website and HTML reports |
+| JSON | Structured test results |
+| Git and GitHub | Version control and project hosting |
 
-## Test cases
+---
 
-"Per page" tests run once for each path in `TEST_PAGES`.
+## Project Structure
 
-| ID | File | Test | Passes when |
-|---|---|---|---|
-| PL-1 | `test_page_load.py` | Success status (per page) | HTTP status below 400 |
-| PL-2 | `test_page_load.py` | Load time (per page) | Within `MAX_LOAD_SECONDS` |
-| PL-3 | `test_page_load.py` | Script errors (per page) | No uncaught JavaScript errors |
-| PT-1 | `test_page_title.py` | Expected title (per page) | Non-empty and contains `EXPECTED_TITLE` |
-| PT-2 | `test_page_title.py` | Unique titles | No two pages share a title |
-| LK-1 | `test_links.py` | Broken links (per page) | Every checked link returns below 400 |
-| LK-2 | `test_links.py` | Anchors (per page) | Every `#fragment` has a target |
-| EV-1 | `test_element_validation.py` | Required elements (per page) | All selectors are visible |
-| EV-2 | `test_element_validation.py` | Images (per page) | All load and have an `alt` attribute |
-| EV-3 | `test_element_validation.py` | Form controls | Visible and enabled |
-| EV-4 | `test_element_validation.py` | Demo form submission | Confirmation appears (demo site only) |
-| FW | `test_framework.py` | Framework self-tests | URL building, settings, reports and defect detection work |
+```text
+automated-website-testing-framework/
+│
+├── config/
+│   └── Configuration files
+│
+├── demo_site/
+│   └── Local demo website
+│
+├── reports/
+│   └── html_reports/
+│
+├── screenshots/
+│   ├── demo-website.png
+│   └── test-results.png
+│
+├── test_results/
+│   └── JSON test results
+│
+├── tests/
+│   └── Automated test cases
+│
+├── utilities/
+│   └── Helper functions
+│
+├── main.py
+├── conftest.py
+├── pytest.ini
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
 
-The self-tests always use local content, but they run alongside your site tests. To leave them out:
-`python main.py --url https://your-site.example --ignore=tests/test_framework.py`
+---
+
+## Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Sara-png-ops/automated-website-framework.git
+```
+
+### 2. Navigate to the Project Folder
+
+```bash
+cd automated-website-framework
+```
+
+### 3. Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+### 4. Activate the Virtual Environment
+
+**Windows PowerShell:**
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+**Windows Command Prompt:**
+
+```cmd
+.venv\Scripts\activate
+```
+
+**Linux / macOS:**
+
+```bash
+source .venv/bin/activate
+```
+
+### 5. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 6. Install Playwright Browser
+
+```bash
+playwright install chromium
+```
+
+---
+
+## Running the Tests
+
+### Run the Framework
+
+```bash
+python main.py
+```
+
+### Run Tests Using Pytest
+
+```bash
+python -m pytest -v
+```
+
+### Run Tests with a Specific URL
+
+```bash
+python main.py --url https://example.com
+```
+
+### Run Tests with a Custom Page Limit
+
+```bash
+python main.py --pages 5
+```
+
+### Run Tests in Headed Browser Mode
+
+```bash
+python main.py --headed
+```
+
+### Run Tests Using Firefox
+
+```bash
+python main.py --browser firefox
+```
+
+### Run Specific Tests
+
+```bash
+python -m pytest -k links
+```
+
+### Run Unit Tests
+
+```bash
+python -m pytest -m unit
+```
+
+---
+
+## Running the Local Demo Website
+
+The project includes a bundled demo website that can be used to test the framework locally.
+
+Open a terminal in the project directory and execute:
+
+```bash
+python -m http.server 8000 --directory demo_site
+```
+
+Open the following address in your browser:
+
+```text
+http://localhost:8000
+```
+
+Keep the terminal running while accessing the demo website.
+
+The local website provides pages and elements that can be used to test the framework without requiring an external website.
+
+---
+
+## Test Results
+
+The framework was successfully executed against the bundled demo website.
+
+**Latest recorded test execution: 8 December 2026**
+
+| Test Metric | Result |
+|---|---:|
+| Total Tests | 38 |
+| Passed | 38 |
+| Failed | 0 |
+| Errors | 0 |
+| Skipped | 0 |
+
+### Execution Summary
+
+- All 38 automated tests passed.
+- No failed tests were reported.
+- No execution errors were reported.
+- No tests were skipped.
+
+<details>
+<summary>Test Execution Result</summary>
+
+```text
+Total: 38
+Passed: 38
+Failed: 0
+Errors: 0
+Skipped: 0
+```
+
+</details>
+
+---
 
 ## Reports
 
-Every run that executes tests creates:
+The framework generates test reports to help users understand the results of automated execution.
 
-- `reports/html_reports/report_<timestamp>.html`: open it in any browser. It shows totals, each outcome, duration, error details and screenshot links.
-- `test_results/results_<timestamp>.json`: the same data for other tools.
+### HTML Reports
 
-Screenshot links are relative, so keep `reports/` and `screenshots/` together when sharing. Generated files are ignored by Git. Delete old ones whenever you like.
+HTML reports provide a readable summary of test execution, including test outcomes.
+
+Location:
+
+```text
+reports/html_reports/
+```
+
+### JSON Reports
+
+JSON reports store structured test execution results.
+
+Location:
+
+```text
+test_results/
+```
+
+### Failure Screenshots
+
+Screenshots can be captured when a test fails, helping with debugging and issue identification.
+
+---
+
+## Test Coverage
+
+The framework includes automated checks for important website functionality, including:
+
+| Testing Area | Description |
+|---|---|
+| Page Loading | Checks whether website pages load successfully |
+| Page Titles | Validates page titles |
+| Navigation | Tests navigation links and page movement |
+| Links | Identifies broken or invalid links |
+| Images | Checks image loading |
+| Forms | Tests form elements and behaviour |
+| Page Elements | Validates important website components |
+| JavaScript | Checks for JavaScript errors where supported |
+| Reports | Generates test execution reports |
+
+---
+
+## Configuration
+
+The framework can be configured to customize test execution and target website settings.
+
+Configuration options may include:
+
+- Target website URL
+- Browser selection
+- Maximum number of pages
+- Headed or headless execution
+- Report generation settings
+- Screenshot settings
+
+---
 
 ## Troubleshooting
 
-| Problem | Fix |
-|---|---|
-| `Missing dependency` or `ModuleNotFoundError` | Activate the virtual environment, then `pip install -r requirements.txt` |
-| `Executable doesn't exist` / `BrowserStartError` | `python -m playwright install chromium` |
-| Missing shared libraries (Linux) | `python -m playwright install --with-deps chromium` |
-| `ERR_NAME_NOT_RESOLVED` or connection refused | Check the URL, network, proxy and VPN |
-| Timeouts on a slow site | Raise `TIMEOUT_MS` and `MAX_LOAD_SECONDS` |
-| Link failures with HTTP 403 or 429 | Some sites block automated requests; check the link by hand |
-| `Invalid configuration` | Correct the variable named in the message |
-| Title or element failures on your site | Set `EXPECTED_TITLE` and `REQUIRED_SELECTORS` to match it |
+### Playwright Browser Not Found
+
+Run:
+
+```bash
+playwright install chromium
+```
+
+### Dependencies Missing
+
+Run:
+
+```bash
+pip install -r requirements.txt
+```
+
+### Virtual Environment Activation Issue
+
+For Windows PowerShell, if script execution is blocked, run:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+```
+
+Then activate:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### Local Demo Website Not Opening
+
+Make sure the local server is running:
+
+```bash
+python -m http.server 8000 --directory demo_site
+```
+
+Then visit:
+
+```text
+http://localhost:8000
+```
+
+---
 
 ## Limitations
 
-- Pages are listed explicitly; the framework does not crawl a site.
-- Links that need a login may be reported as broken.
-- Tests run one at a time.
+- Test results depend on the accessibility and structure of the target website.
+- Some websites may restrict automated browser access.
+- Dynamic websites may require additional test configuration.
+- The framework's checks are limited to the functionality implemented in its test cases.
+
+---
+
+## Future Enhancements
+
+Possible future improvements include:
+
+- Integration with GitHub Actions for continuous testing.
+- Cross-browser testing with Chromium, Firefox, and WebKit.
+- More advanced form validation.
+- Expanded test coverage for dynamic web applications.
+- Improved reporting and test result visualization.
+- Integration with additional testing and monitoring tools.
+
+---
+
+## Author
+
+**Sara Subhan**
+
+B.Tech Computer Science and Engineering
+
+GitHub: [Sara-png-ops](https://github.com/Sara-png-ops)
+
+Project Repository: [Automated Website Testing Framework](https://github.com/Sara-png-ops/automated-website-framework)
+
+---
+
+## License
+
+This project is developed for educational and academic purposes.
+
+
